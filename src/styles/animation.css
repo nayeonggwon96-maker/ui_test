@@ -1,0 +1,47 @@
+/* Animation 섹션에서 쓰는 CSS 키프레임 애니메이션 */
+
+@keyframes anim-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-24px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-10px); }
+}
+
+@keyframes anim-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes anim-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+@keyframes anim-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* 무한 반복: 은은하게 빛나는 효과 (MUI 트랜지션과 조합용) */
+@keyframes anim-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(25, 118, 210, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(25, 118, 210, 0); }
+}
+
+.anim-bounce { animation: anim-bounce 0.8s ease; }
+.anim-spin { animation: anim-spin 0.8s ease-in-out; }
+.anim-shake { animation: anim-shake 0.5s ease; }
+.anim-pulse { animation: anim-pulse 0.6s ease; }
+.anim-glow { animation: anim-glow 1.6s ease-in-out infinite; }
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션을 끕니다 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-bounce,
+  .anim-spin,
+  .anim-shake,
+  .anim-pulse,
+  .anim-glow {
+    animation: none;
+  }
+}
